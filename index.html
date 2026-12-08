@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rocalm Estudio: pilates y movimiento consciente en Ontinyent. Consulta el horario y reserva tu plaza.">
+  <title>Rocalm Estudio · Pilates y movimiento consciente</title>
+  <link rel="icon" href="img/logo-simbolo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- defer: los scripts se descargan en paralelo y se ejecutan,
+       en este orden, cuando el HTML ya está leído -->
+  <script src="js/clases.js" defer></script>
+  <script src="js/reserva.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ========== CABECERA ========== -->
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="logo" href="index.html" aria-label="Rocalm Estudio, inicio">
+        <img src="img/logo-simbolo.svg" alt="" width="36" height="36">
+        <span class="logo__texto">rocalm <span class="logo__sub">estudio</span></span>
+      </a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="#horario">Horario</a></li>
+          <li><a href="#estudio">El estudio</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ========== PORTADA ========== -->
+    <section class="portada" aria-labelledby="titulo-portada">
+      <div class="contenedor">
+        <p class="antetitulo">Pilates y movimiento consciente · Ontinyent</p>
+        <h1 id="titulo-portada">Muévete en calma</h1>
+        <p class="portada__texto">Grupos reducidos, monitoras cercanas y un espacio pensado para que entrenar sea un momento de pausa, no de prisa.</p>
+        <a class="boton" href="#horario">Ver horario y reservar</a>
+      </div>
+    </section>
+
+    <!-- ========== HORARIO (se rellena con JavaScript) ========== -->
+    <section id="horario" class="seccion" aria-labelledby="titulo-horario">
+      <div class="contenedor">
+        <h2 id="titulo-horario" tabindex="-1">Horario de clases</h2>
+        <p class="seccion__intro">Elige un día y reserva tu plaza en menos de un minuto.</p>
+
+        <!-- Botones de filtro. aria-pressed indica cuál está activo -->
+        <div class="filtros" role="group" aria-label="Filtrar clases por día">
+          <button type="button" class="filtro" data-dia="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="filtro" data-dia="lunes" aria-pressed="false">Lunes</button>
+          <button type="button" class="filtro" data-dia="martes" aria-pressed="false">Martes</button>
+          <button type="button" class="filtro" data-dia="miercoles" aria-pressed="false">Miércoles</button>
+          <button type="button" class="filtro" data-dia="jueves" aria-pressed="false">Jueves</button>
+          <button type="button" class="filtro" data-dia="viernes" aria-pressed="false">Viernes</button>
+        </div>
+
+        <!-- aria-live: los lectores de pantalla anuncian los cambios -->
+        <p id="resumen-clases" class="resumen" aria-live="polite">Cargando clases…</p>
+
+        <!-- Aquí clases.js pinta las tarjetas -->
+        <div id="lista-clases" class="lista-clases"></div>
+
+        <noscript>
+          <p class="aviso">Para ver el horario y reservar necesitas activar JavaScript.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ========== EL ESTUDIO ========== -->
+    <section id="estudio" class="seccion seccion--arena" aria-labelledby="titulo-estudio">
+      <div class="contenedor">
+        <h2 id="titulo-estudio">El estudio</h2>
+        <ul class="valores">
+          <li class="valor">
+            <h3>Grupos pequeños</h3>
+            <p>Como máximo 12 personas en esterilla y 6 en Reformer, para corregir cada movimiento.</p>
+          </li>
+          <li class="valor">
+            <h3>Sin prisas</h3>
+            <p>Llegas, respiras y empiezas. Clases a tu ritmo, sin competir con nadie.</p>
+          </li>
+          <li class="valor">
+            <h3>Cuerpo y mente</h3>
+            <p>Movernos con atención nos ayuda a dormir mejor y a vivir con menos estrés.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== CONTACTO ========== -->
+    <section id="contacto" class="seccion" aria-labelledby="titulo-contacto">
+      <div class="contenedor contacto">
+        <h2 id="titulo-contacto">Contacto</h2>
+        <address class="contacto__datos">
+          Rocalm Estudio<br>
+          Ontinyent (València)<br>
+          <a href="mailto:hola@rocalm-estudio.example">hola@rocalm-estudio.example</a>
+        </address>
+        <p class="contacto__horario">De lunes a viernes, de 9:00 a 21:00.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PIE ========== -->
+  <footer class="pie">
+    <div class="contenedor">
+      <p>© 2026 Rocalm Estudio · Muévete en calma</p>
+      <p class="pie__nota">Estudio ficticio. Proyecto educativo de 1.º DAM (IES Lluís Simarro, Xàtiva).</p>
+    </div>
+  </footer>
+
+  <!-- ========== MODAL DE RESERVA ==========
+       <dialog> es una ventana modal nativa de HTML5: el navegador
+       bloquea el fondo, la cierra con Esc y gestiona el foco. -->
+  <dialog id="modal-reserva" class="modal" aria-labelledby="titulo-modal">
+    <!-- Caja interior: así un clic en el fondo (fuera de ella) cierra el modal -->
+    <div class="modal__caja">
+      <button type="button" class="modal__cerrar" id="cerrar-modal" aria-label="Cerrar">×</button>
+
+      <!-- Vista 1: formulario -->
+      <div id="vista-formulario">
+        <h2 id="titulo-modal">Reservar plaza</h2>
+        <p id="info-clase" class="modal__clase"></p>
+
+        <!-- novalidate: desactiva los mensajes del navegador para validar
+             nosotros con JavaScript y mostrar mensajes propios -->
+        <form id="form-reserva" novalidate>
+          <div class="campo">
+            <label for="nombre">Nombre y apellidos</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" aria-describedby="error-nombre" required>
+            <p class="campo__error" id="error-nombre"></p>
+          </div>
+
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="numeric" placeholder="600 123 456" aria-describedby="error-telefono" required>
+            <p class="campo__error" id="error-telefono"></p>
+          </div>
+
+          <div class="campo">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="nombre@correo.com" aria-describedby="error-email" required>
+            <p class="campo__error" id="error-email"></p>
+          </div>
+
+          <div class="campo campo--check">
+            <input type="checkbox" id="privacidad" name="privacidad" aria-describedby="error-privacidad" required>
+            <label for="privacidad">Acepto que se usen mis datos solo para gestionar esta reserva.</label>
+            <p class="campo__error" id="error-privacidad"></p>
+          </div>
+
+          <button type="submit" class="boton boton--ancho">Confirmar reserva</button>
+        </form>
+      </div>
+
+      <!-- Vista 2: confirmación (oculta al principio) -->
+      <div id="vista-confirmacion" class="confirmacion" hidden>
+        <svg class="confirmacion__icono" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22"></circle>
+          <path d="M15 25l6 6 12-13"></path>
+        </svg>
+        <h2 id="titulo-confirmacion">Plaza reservada</h2>
+        <p id="texto-confirmacion"></p>
+        <button type="button" class="boton" id="boton-listo">Listo</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

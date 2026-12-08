@@ -1,0 +1,713 @@
+/* ==========================================================
+   Rocalm Estudio — Hoja de estilos
+   Mobile first: los estilos base son para móvil y las media
+   queries del final los amplían a 600 px (tableta) y 960 px
+   (escritorio). Misma identidad visual que la tienda Rocalm.
+   ========================================================== */
+
+/* ---------- 0. Fuente Inter en local ----------
+   Licencia SIL Open Font License (ver fonts/LICENSE-Inter.txt). */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-300-normal.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --color-fondo: #ffffff;
+  --color-texto: #222222;
+  --color-texto-suave: #666666;
+  --color-linea: #e8e8e4;
+  --color-arena: #f5f4f0;         /* gris cálido muy claro */
+  --color-arena-oscura: #e6e1d6;  /* arena: barra de ocupación */
+  --color-suave: #eef2ea;         /* verde salvia muy claro */
+  --color-acento: #5d7355;        /* verde salvia (contraste AA sobre blanco) */
+  --color-acento-oscuro: #4a5e43;
+  --color-aviso: #8a5a2b;         /* arena tostada: "últimas plazas" */
+  --color-error: #a63d32;
+
+  --sombra-suave: 0 1px 2px hsla(0, 0%, 0%, 0.05), 0 8px 24px hsla(0, 0%, 0%, 0.06);
+  --sombra-modal: 0 20px 60px hsla(0, 0%, 0%, 0.2);
+
+  --fuente: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  --espacio-xs: 0.5rem;
+  --espacio-s: 1rem;
+  --espacio-m: 1.5rem;
+  --espacio-l: 3rem;
+  --espacio-xl: 5rem;
+
+  --radio: 0.75rem;
+  --ancho-max: 72rem;
+  --transicion: 0.25s ease;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* desplazamiento suave al pulsar el menú */
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--espacio-s);
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.4rem;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+p {
+  margin: 0 0 var(--espacio-s);
+}
+
+/* Foco visible para quien navega con teclado */
+:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Contenedor centrado con ancho máximo */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 0 var(--espacio-s);
+}
+
+/* Enlace "Saltar al contenido": oculto hasta recibir el foco */
+.saltar {
+  position: absolute;
+  top: -3rem;
+  left: var(--espacio-s);
+  z-index: 100;
+  padding: var(--espacio-xs) var(--espacio-s);
+  background: var(--color-texto);
+  color: #ffffff;
+  transition: top var(--transicion);
+}
+
+.saltar:focus {
+  top: var(--espacio-xs);
+}
+
+/* ---------- 3. Botones ---------- */
+.boton {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border: 1px solid var(--color-acento);
+  border-radius: 999px;
+  background: var(--color-acento);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicion), transform var(--transicion);
+}
+
+.boton:hover {
+  background: var(--color-acento-oscuro);
+  transform: translateY(-1px);
+}
+
+.boton:disabled {
+  border-color: var(--color-linea);
+  background: var(--color-arena);
+  color: var(--color-texto-suave);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.boton--ancho {
+  width: 100%;
+}
+
+/* ---------- 4. Cabecera ---------- */
+.cabecera {
+  position: sticky; /* se queda arriba al hacer scroll */
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--color-linea);
+  background: hsla(0, 0%, 100%, 0.94);
+}
+
+.cabecera__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-xs);
+  padding-top: var(--espacio-xs);
+  padding-bottom: var(--espacio-xs);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.logo__texto {
+  font-size: 1.25rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+}
+
+.logo__sub {
+  color: var(--color-acento);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.menu {
+  display: flex;
+  gap: var(--espacio-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--color-texto-suave);
+  transition: color var(--transicion);
+}
+
+.menu a:hover {
+  color: var(--color-acento);
+}
+
+/* ---------- 5. Portada ---------- */
+.portada {
+  padding: var(--espacio-xl) 0;
+  background: linear-gradient(180deg, var(--color-arena) 0%, var(--color-fondo) 100%);
+  text-align: center;
+}
+
+.antetitulo {
+  color: var(--color-acento);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.portada__texto {
+  max-width: 34rem;
+  margin: 0 auto var(--espacio-m);
+  color: var(--color-texto-suave);
+}
+
+/* ---------- 6. Secciones ---------- */
+.seccion {
+  padding: var(--espacio-l) 0;
+}
+
+.seccion--arena {
+  background: var(--color-arena);
+}
+
+.seccion__intro {
+  color: var(--color-texto-suave);
+}
+
+/* ---------- 7. Filtros por día ---------- */
+.filtros {
+  display: flex;
+  gap: var(--espacio-xs);
+  margin: var(--espacio-m) 0 var(--espacio-s);
+  padding-bottom: 0.25rem;
+  overflow-x: auto; /* en móvil se desliza en horizontal */
+}
+
+.filtro {
+  flex-shrink: 0;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--color-linea);
+  border-radius: 999px;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color var(--transicion), background-color var(--transicion), color var(--transicion);
+}
+
+.filtro:hover {
+  border-color: var(--color-acento);
+}
+
+/* El botón activo se reconoce por su atributo aria-pressed */
+/* El botón del día de hoy se destaca con borde verde */
+.filtro--hoy {
+  border-color: var(--color-acento);
+  font-weight: 500;
+}
+
+.filtro[aria-pressed="true"] {
+  border-color: var(--color-acento);
+  background: var(--color-acento);
+  color: #ffffff;
+}
+
+.resumen {
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+/* ---------- 8. Tarjetas de clase (CSS Grid) ---------- */
+.lista-clases {
+  display: grid;
+  grid-template-columns: 1fr; /* móvil: una columna */
+  gap: var(--espacio-s);
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  padding: var(--espacio-m);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio);
+  background: var(--color-fondo);
+  animation: aparecer 0.35s ease both;
+  transition: box-shadow var(--transicion), transform var(--transicion);
+}
+
+.tarjeta:hover {
+  box-shadow: var(--sombra-suave);
+  transform: translateY(-2px);
+}
+
+.tarjeta--completa {
+  background: var(--color-arena);
+}
+
+/* Clase que ya ha pasado esta semana: más apagada */
+.tarjeta--pasada {
+  background: var(--color-arena);
+  opacity: 0.6;
+}
+
+.tarjeta--pasada:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+/* Etiqueta "Hoy" */
+.etiqueta-hoy {
+  margin-left: auto; /* la empuja a la derecha */
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-acento);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.tarjeta__cuando {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: var(--espacio-xs);
+  font-size: 0.85rem;
+}
+
+.tarjeta__dia {
+  color: var(--color-acento);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tarjeta__hora {
+  font-weight: 500;
+}
+
+.tarjeta__duracion {
+  color: var(--color-texto-suave);
+}
+
+.tarjeta__descripcion {
+  color: var(--color-texto-suave);
+  font-size: 0.92rem;
+}
+
+.tarjeta__datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-xs);
+  margin: 0 0 var(--espacio-s);
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta__datos li {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--color-suave);
+  font-size: 0.8rem;
+}
+
+/* Barra de ocupación: el ancho de la parte rellena lo pone JS */
+.ocupacion {
+  height: 4px;
+  margin-top: auto; /* empuja barra y botón al final de la tarjeta */
+  border-radius: 2px;
+  background: var(--color-arena-oscura);
+  overflow: hidden;
+}
+
+.ocupacion__barra {
+  display: block;
+  height: 100%;
+  background: var(--color-acento);
+  transition: width 0.4s ease;
+}
+
+.tarjeta__plazas {
+  margin: var(--espacio-xs) 0 var(--espacio-s);
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+.tarjeta__plazas--ultimas {
+  color: var(--color-aviso);
+  font-weight: 500;
+}
+
+.tarjeta__plazas--completa {
+  font-weight: 500;
+}
+
+.aviso {
+  padding: var(--espacio-s);
+  border-radius: var(--radio);
+  background: var(--color-suave);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 9. El estudio ---------- */
+.valores {
+  display: grid;
+  gap: var(--espacio-m);
+  margin: var(--espacio-m) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.valor {
+  padding-left: var(--espacio-s);
+  border-left: 2px solid var(--color-acento);
+}
+
+.valor p {
+  color: var(--color-texto-suave);
+}
+
+/* ---------- 10. Contacto y pie ---------- */
+.contacto__datos {
+  margin-bottom: var(--espacio-s);
+  font-style: normal;
+}
+
+.contacto__datos a {
+  color: var(--color-acento);
+}
+
+.contacto__horario {
+  color: var(--color-texto-suave);
+}
+
+.pie {
+  padding: var(--espacio-m) 0;
+  border-top: 1px solid var(--color-linea);
+  background: var(--color-arena);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.pie__nota {
+  color: var(--color-texto-suave);
+  font-size: 0.8rem;
+}
+
+/* ---------- 11. Modal de reserva ---------- */
+.modal {
+  width: calc(100% - 2rem);
+  max-width: 28rem;
+  padding: 0; /* el relleno lo pone .modal__caja */
+  border: none;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-modal);
+  color: var(--color-texto);
+}
+
+/* Fondo oscurecido detrás del modal */
+.modal::backdrop {
+  background: hsla(0, 0%, 13%, 0.45);
+}
+
+.modal[open] {
+  animation: aparecer 0.3s ease both;
+}
+
+.modal__caja {
+  position: relative;
+  padding: var(--espacio-m);
+}
+
+.modal__cerrar {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-texto-suave);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal__cerrar:hover {
+  background: var(--color-arena);
+}
+
+.modal__clase {
+  margin-bottom: var(--espacio-m);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.5rem;
+  background: var(--color-suave);
+  font-size: 0.88rem;
+}
+
+/* ---------- 12. Formulario ---------- */
+.campo {
+  margin-bottom: var(--espacio-s);
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.campo input[type="text"],
+.campo input[type="tel"],
+.campo input[type="email"] {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--color-linea);
+  border-radius: 0.5rem;
+  background: var(--color-fondo);
+  font: inherit;
+  transition: border-color var(--transicion);
+}
+
+.campo input:focus {
+  border-color: var(--color-acento);
+}
+
+/* Estados que pone JavaScript con aria-invalid */
+.campo input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.campo input[aria-invalid="false"] {
+  border-color: var(--color-acento);
+}
+
+.campo__error {
+  min-height: 1.2em; /* reserva el hueco: el formulario no "salta" */
+  margin: 0.25rem 0 0;
+  color: var(--color-error);
+  font-size: 0.8rem;
+}
+
+/* Casilla de privacidad: casilla y texto en la misma fila (Grid) */
+.campo--check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 0.6rem;
+  align-items: start;
+}
+
+.campo--check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--color-acento);
+}
+
+.campo--check label {
+  font-weight: 400;
+  color: var(--color-texto-suave);
+}
+
+.campo--check .campo__error {
+  grid-column: 1 / -1;
+}
+
+/* ---------- 13. Confirmación ---------- */
+.confirmacion {
+  padding: var(--espacio-s) 0;
+  text-align: center;
+}
+
+.confirmacion__icono {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto var(--espacio-s);
+  fill: var(--color-suave);
+  stroke: var(--color-acento);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* El check se "dibuja" solo: animamos el trazo */
+.confirmacion__icono path {
+  fill: none;
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: dibujar 0.5s 0.2s ease forwards;
+}
+
+@keyframes dibujar {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.confirmacion p {
+  color: var(--color-texto-suave);
+}
+
+/* ---------- 14. Tableta (desde 600 px) ---------- */
+@media (min-width: 600px) {
+  .contenedor {
+    padding: 0 var(--espacio-m);
+  }
+
+  h1 {
+    font-size: 3.2rem;
+  }
+
+  .lista-clases {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .valores {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- 15. Escritorio (desde 960 px) ---------- */
+@media (min-width: 960px) {
+  .portada {
+    padding: 7rem 0;
+  }
+
+  h1 {
+    font-size: 4rem;
+  }
+
+  .lista-clases {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .menu {
+    gap: var(--espacio-m);
+  }
+}
+
+/* ---------- 16. Menos movimiento ----------
+   Si el usuario lo pide en su sistema, quitamos animaciones. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

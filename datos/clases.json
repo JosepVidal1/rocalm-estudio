@@ -1,0 +1,102 @@
+{
+  "estudio": "Rocalm Estudio",
+  "semana": "Horario semanal: se repite cada semana. JavaScript calcula las fechas.",
+  "clases": [
+    {
+      "id": 1,
+      "nombre": "Pilates Mat",
+      "descripcion": "Trabajo en esterilla para fortalecer el centro del cuerpo y mejorar la postura.",
+      "dia": "lunes",
+      "hora": "09:30",
+      "duracion": 55,
+      "monitora": "Clara",
+      "nivel": "Inicial",
+      "plazasTotales": 10,
+      "plazasLibres": 4
+    },
+    {
+      "id": 2,
+      "nombre": "Movilidad Consciente",
+      "descripcion": "Movimientos lentos y respiración para soltar tensiones y ganar rango de movimiento.",
+      "dia": "lunes",
+      "hora": "19:30",
+      "duracion": 60,
+      "monitora": "Laia",
+      "nivel": "Todos los niveles",
+      "plazasTotales": 12,
+      "plazasLibres": 7
+    },
+    {
+      "id": 3,
+      "nombre": "Pilates Reformer",
+      "descripcion": "Clase en máquina con resistencia de muelles. Grupo reducido y atención cercana.",
+      "dia": "martes",
+      "hora": "18:00",
+      "duracion": 50,
+      "monitora": "Marta",
+      "nivel": "Intermedio",
+      "plazasTotales": 6,
+      "plazasLibres": 1
+    },
+    {
+      "id": 4,
+      "nombre": "Espalda Sana",
+      "descripcion": "Ejercicios suaves para cuidar la columna y aliviar molestias del día a día.",
+      "dia": "miercoles",
+      "hora": "11:00",
+      "duracion": 45,
+      "monitora": "Clara",
+      "nivel": "Todos los niveles",
+      "plazasTotales": 8,
+      "plazasLibres": 0
+    },
+    {
+      "id": 5,
+      "nombre": "Pilates Mat",
+      "descripcion": "Trabajo en esterilla para fortalecer el centro del cuerpo y mejorar la postura.",
+      "dia": "miercoles",
+      "hora": "20:00",
+      "duracion": 55,
+      "monitora": "Laia",
+      "nivel": "Intermedio",
+      "plazasTotales": 10,
+      "plazasLibres": 6
+    },
+    {
+      "id": 6,
+      "nombre": "Pilates Reformer",
+      "descripcion": "Clase en máquina con resistencia de muelles. Grupo reducido y atención cercana.",
+      "dia": "jueves",
+      "hora": "09:00",
+      "duracion": 50,
+      "monitora": "Marta",
+      "nivel": "Inicial",
+      "plazasTotales": 6,
+      "plazasLibres": 3
+    },
+    {
+      "id": 7,
+      "nombre": "Espalda Sana",
+      "descripcion": "Ejercicios suaves para cuidar la columna y aliviar molestias del día a día.",
+      "dia": "jueves",
+      "hora": "19:00",
+      "duracion": 45,
+      "monitora": "Clara",
+      "nivel": "Todos los niveles",
+      "plazasTotales": 8,
+      "plazasLibres": 5
+    },
+    {
+      "id": 8,
+      "nombre": "Movilidad Consciente",
+      "descripcion": "Movimientos lentos y respiración para soltar tensiones y ganar rango de movimiento.",
+      "dia": "viernes",
+      "hora": "10:00",
+      "duracion": 60,
+      "monitora": "Laia",
+      "nivel": "Todos los niveles",
+      "plazasTotales": 12,
+      "plazasLibres": 9
+    }
+  ]
+}
